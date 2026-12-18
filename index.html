@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Angela 的自我介紹</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", system-ui, sans-serif;
+    color: #2d2a4a;
+    background: linear-gradient(135deg, #ff9a8b 0%, #ff6a88 30%, #a18cd1 65%, #6fc3ff 100%);
+    background-size: 300% 300%;
+    animation: flow 14s ease infinite;
+  }
+
+  @keyframes flow {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  .card {
+    width: 100%;
+    max-width: 460px;
+    padding: 48px 36px 40px;
+    border-radius: 28px;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 20px 60px rgba(60, 30, 90, 0.25);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+  }
+
+  .avatar {
+    width: 112px;
+    height: 112px;
+    margin: 0 auto 22px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 48px;
+    font-weight: 700;
+    color: #fff;
+    background: linear-gradient(135deg, #ff6a88, #a18cd1);
+    box-shadow: 0 8px 24px rgba(255, 106, 136, 0.45);
+  }
+
+  h1 {
+    font-size: 2.2rem;
+    letter-spacing: 0.04em;
+    margin-bottom: 6px;
+  }
+
+  .greeting {
+    font-size: 1rem;
+    color: #6b6690;
+    margin-bottom: 30px;
+  }
+
+  h2 {
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    color: #9a94bf;
+    margin-bottom: 14px;
+  }
+
+  .hobbies {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+    list-style: none;
+    margin-bottom: 32px;
+  }
+
+  .hobbies li {
+    padding: 10px 20px;
+    border-radius: 999px;
+    font-size: 1rem;
+    background: #fff;
+    box-shadow: 0 4px 14px rgba(161, 140, 209, 0.3);
+    transition: transform 0.2s ease;
+  }
+
+  .hobbies li:hover { transform: translateY(-3px); }
+
+  .quote {
+    position: relative;
+    padding: 22px 20px 4px;
+    border-top: 1px solid rgba(161, 140, 209, 0.35);
+    font-size: 1.1rem;
+    line-height: 1.7;
+    color: #4a4570;
+    font-style: italic;
+  }
+</style>
+</head>
+<body>
+  <main class="card">
+    <div class="avatar">A</div>
+    <h1>Angela</h1>
+    <p class="greeting">嗨！很高興認識你 👋</p>
+
+    <h2>我的興趣</h2>
+    <ul class="hobbies">
+      <li>✈️ 旅遊</li>
+      <li>🤝 認識新朋友</li>
+    </ul>
+
+    <p class="quote">「世界很大，每一段旅程和每一個新朋友，都讓我看見不一樣的風景。」</p>
+  </main>
+</body>
+</html>
