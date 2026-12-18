@@ -3,121 +3,330 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Angela 的自我介紹</title>
+<meta name="description" content="Angela｜平面設計師。品牌識別、包裝與編排設計，接受個人與企業委託。">
+<title>Angela｜平面設計師作品集</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
+  :root {
+    --coral: #ff6a88;
+    --peach: #ff9a8b;
+    --lavender: #a18cd1;
+    --sky: #6fc3ff;
+    --ink: #0d0b1a;
+    --text: #f3f1fa;
+    --muted: #a7a2c3;
+    --line: rgba(255, 255, 255, 0.09);
+    --glass: rgba(255, 255, 255, 0.04);
+    --brand: linear-gradient(120deg, var(--peach), var(--coral) 35%, var(--lavender) 70%, var(--sky));
+  }
+
   * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
 
   body {
     min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 24px;
-    font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", system-ui, sans-serif;
-    color: #2d2a4a;
-    background: linear-gradient(135deg, #ff9a8b 0%, #ff6a88 30%, #a18cd1 65%, #6fc3ff 100%);
-    background-size: 300% 300%;
-    animation: flow 14s ease infinite;
+    font-family: "Inter", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+    color: var(--text);
+    line-height: 1.6;
+    background:
+      radial-gradient(900px 600px at 85% -10%, rgba(161, 140, 209, 0.28), transparent 60%),
+      radial-gradient(700px 500px at -10% 30%, rgba(255, 106, 136, 0.18), transparent 60%),
+      radial-gradient(800px 600px at 50% 110%, rgba(111, 195, 255, 0.14), transparent 60%),
+      linear-gradient(180deg, #14112a 0%, #0d0b1a 55%, #090814 100%);
+    background-attachment: fixed;
+    -webkit-font-smoothing: antialiased;
   }
 
-  @keyframes flow {
-    0%   { background-position: 0% 50%; }
-    50%  { background-position: 100% 50%; }
-    100% { background-position: 0% 50%; }
+  /* 防止任何元素造成水平捲動；clip 不會建立捲動容器，因此不影響 sticky 導覽列 */
+  body { overflow-x: hidden; }
+  @supports (overflow-x: clip) { body { overflow-x: clip; } }
+  img, svg, video { max-width: 100%; }
+  h1, h2, h3, p { overflow-wrap: break-word; }
+
+  a { color: inherit; text-decoration: none; }
+
+  .container { width: min(1120px, 100% - 48px); margin-inline: auto; }
+
+  /* ---------- 淡入動畫 ---------- */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
   }
+  .fade { opacity: 0; animation: fadeUp 0.9s cubic-bezier(.2, .7, .2, 1) forwards; }
+  .d1 { animation-delay: .1s; }  .d2 { animation-delay: .25s; }
+  .d3 { animation-delay: .4s; }  .d4 { animation-delay: .55s; }
+  .d5 { animation-delay: .75s; } .d6 { animation-delay: .9s; }
+  .d7 { animation-delay: 1.05s; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fade { opacity: 1; animation: none; }
+    html { scroll-behavior: auto; }
+  }
+
+  /* ---------- 導覽列 ---------- */
+  .nav {
+    position: sticky; top: 0; z-index: 10;
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    background: rgba(13, 11, 26, 0.6);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav .container { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+  .logo { display: flex; align-items: center; gap: 12px; min-height: 44px; font-weight: 700; letter-spacing: .02em; }
+  .logo-mark {
+    width: 36px; height: 36px; border-radius: 50%;
+    display: grid; place-items: center;
+    font-weight: 800; font-size: 16px; color: #fff;
+    background: linear-gradient(135deg, var(--coral), var(--lavender));
+    box-shadow: 0 6px 18px rgba(255, 106, 136, .35);
+  }
+  .nav-links { display: flex; gap: 32px; font-size: 14px; color: var(--muted); }
+  .nav-links a { display: inline-flex; align-items: center; min-height: 44px; transition: color .2s; }
+  .nav-links a:hover { color: var(--text); }
+
+  /* ---------- 英雄區塊 ---------- */
+  .hero { padding: 120px 0 110px; text-align: center; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 8px 16px; border-radius: 999px;
+    font-size: 13px; color: var(--muted);
+    border: 1px solid var(--line); background: var(--glass);
+  }
+  .badge .dot {
+    width: 8px; height: 8px; border-radius: 50%; background: #5ee6a8;
+    box-shadow: 0 0 0 4px rgba(94, 230, 168, .15);
+  }
+  .hero h1 {
+    --h1-scale: 1;
+    margin: 28px auto 22px; max-width: 900px;
+    font-size: calc(clamp(2.6rem, 6.4vw, 5rem) * var(--h1-scale));
+    font-weight: 800; line-height: 1.08; letter-spacing: -0.035em;
+  }
+  .gradient-text {
+    background: var(--brand);
+    -webkit-background-clip: text; background-clip: text;
+    color: transparent;
+  }
+  .hero p.lead {
+    max-width: 620px; margin: 0 auto;
+    font-size: clamp(1rem, 1.6vw, 1.15rem); color: var(--muted); font-weight: 400;
+  }
+  .cta { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-top: 44px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    min-height: 44px;
+    padding: 15px 30px; border-radius: 999px;
+    font-size: 15px; font-weight: 600; letter-spacing: .01em;
+    transition: transform .25s ease, box-shadow .25s ease, background .25s ease, border-color .25s ease;
+  }
+  .btn svg { width: 18px; height: 18px; transition: transform .25s ease; }
+  .btn:hover svg { transform: translateX(3px); }
+  .btn-primary {
+    color: #fff;
+    background: linear-gradient(120deg, var(--coral), var(--lavender));
+    box-shadow: 0 10px 30px rgba(255, 106, 136, .35);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 16px 40px rgba(255, 106, 136, .45); }
+  .btn-ghost { border: 1px solid rgba(255, 255, 255, .18); background: var(--glass); }
+  .btn-ghost:hover { transform: translateY(-2px); border-color: rgba(255, 255, 255, .4); background: rgba(255, 255, 255, .08); }
+
+  .stats {
+    display: flex; justify-content: center; gap: clamp(28px, 6vw, 72px); flex-wrap: wrap;
+    margin-top: 80px; padding-top: 40px; border-top: 1px solid var(--line);
+  }
+  .stat strong { display: block; font-size: 1.9rem; font-weight: 700; letter-spacing: -0.02em; }
+  .stat span { font-size: 13px; color: var(--muted); }
+
+  /* ---------- 精選作品 ---------- */
+  .work { padding: 40px 0 120px; scroll-margin-top: 80px; }
+  .section-head { display: flex; align-items: end; justify-content: space-between; gap: 24px; flex-wrap: wrap; margin-bottom: 48px; }
+  .eyebrow { font-size: 12px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--coral); }
+  .section-head h2 { margin-top: 10px; font-size: clamp(1.8rem, 3.6vw, 2.6rem); font-weight: 700; letter-spacing: -0.025em; }
+  .section-head p { max-width: 380px; color: var(--muted); font-size: 15px; }
+
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
 
   .card {
-    width: 100%;
-    max-width: 460px;
-    padding: 48px 36px 40px;
-    border-radius: 28px;
-    text-align: center;
-    background: rgba(255, 255, 255, 0.72);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    box-shadow: 0 20px 60px rgba(60, 30, 90, 0.25);
-    border: 1px solid rgba(255, 255, 255, 0.6);
+    position: relative; overflow: hidden;
+    padding: 36px 32px 34px; border-radius: 24px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, .06), rgba(255, 255, 255, .02));
+    border: 1px solid var(--line);
+    transition: transform .35s ease, border-color .35s ease, box-shadow .35s ease;
   }
-
-  .avatar {
-    width: 112px;
-    height: 112px;
-    margin: 0 auto 22px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 48px;
-    font-weight: 700;
-    color: #fff;
-    background: linear-gradient(135deg, #ff6a88, #a18cd1);
-    box-shadow: 0 8px 24px rgba(255, 106, 136, 0.45);
+  .card::before {
+    content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px;
+    background: var(--brand);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor; mask-composite: exclude;
+    opacity: 0; transition: opacity .35s ease;
   }
+  .card:hover { transform: translateY(-6px); box-shadow: 0 24px 60px rgba(0, 0, 0, .45); }
+  .card:hover::before { opacity: 1; }
 
-  h1 {
-    font-size: 2.2rem;
-    letter-spacing: 0.04em;
-    margin-bottom: 6px;
+  .icon {
+    width: 60px; height: 60px; border-radius: 18px;
+    display: grid; place-items: center; margin-bottom: 28px;
   }
+  .icon svg { width: 28px; height: 28px; }
+  .icon.c1 { background: rgba(255, 106, 136, .14); color: var(--coral); }
+  .icon.c2 { background: rgba(161, 140, 209, .16); color: var(--lavender); }
+  .icon.c3 { background: rgba(111, 195, 255, .14); color: var(--sky); }
 
-  .greeting {
-    font-size: 1rem;
-    color: #6b6690;
-    margin-bottom: 30px;
+  .tag { font-size: 12px; font-weight: 500; letter-spacing: .08em; color: var(--muted); text-transform: uppercase; }
+  .card h3 { margin: 8px 0 14px; font-size: 1.3rem; font-weight: 700; letter-spacing: -0.01em; }
+  .card p { font-size: 15px; color: var(--muted); line-height: 1.75; }
+  .card .meta {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--line);
+    font-size: 13px; color: var(--muted);
   }
+  .card .meta .arrow { color: var(--text); transition: transform .3s ease; }
+  .card:hover .meta .arrow { transform: translateX(4px); }
 
-  h2 {
-    font-size: 0.85rem;
-    font-weight: 600;
-    letter-spacing: 0.2em;
-    color: #9a94bf;
-    margin-bottom: 14px;
+  /* ---------- 頁尾 ---------- */
+  footer { border-top: 1px solid var(--line); padding: 64px 0 40px; scroll-margin-top: 80px; }
+  .footer-cta { text-align: center; margin-bottom: 56px; }
+  .footer-cta h2 { font-size: clamp(1.6rem, 3.4vw, 2.3rem); font-weight: 700; letter-spacing: -0.02em; margin-bottom: 12px; }
+  .footer-cta p { color: var(--muted); margin-bottom: 28px; }
+  .footer-bottom {
+    display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
+    padding-top: 28px; border-top: 1px solid var(--line);
+    font-size: 13px; color: var(--muted);
   }
+  .socials { display: flex; gap: 22px; }
+  .socials a { transition: color .2s; }
+  .socials a:hover { color: var(--text); }
 
-  .hobbies {
-    display: flex;
-    gap: 12px;
-    justify-content: center;
-    flex-wrap: wrap;
-    list-style: none;
-    margin-bottom: 32px;
+  /* ---------- 響應式 ---------- */
+  @media (max-width: 900px) {
+    /* 三個作品卡片改為單欄垂直排列 */
+    .grid { grid-template-columns: 1fr; max-width: 560px; margin-inline: auto; }
+    .section-head { flex-direction: column; align-items: flex-start; }
   }
-
-  .hobbies li {
-    padding: 10px 20px;
-    border-radius: 999px;
-    font-size: 1rem;
-    background: #fff;
-    box-shadow: 0 4px 14px rgba(161, 140, 209, 0.3);
-    transition: transform 0.2s ease;
-  }
-
-  .hobbies li:hover { transform: translateY(-3px); }
-
-  .quote {
-    position: relative;
-    padding: 22px 20px 4px;
-    border-top: 1px solid rgba(161, 140, 209, 0.35);
-    font-size: 1.1rem;
-    line-height: 1.7;
-    color: #4a4570;
-    font-style: italic;
+  @media (max-width: 600px) {
+    .container { width: min(1120px, 100% - 40px); }
+    .nav-links { display: none; }
+    .hero { padding: 72px 0 64px; }
+    /* 大標題縮小為桌面版的 75% */
+    .hero h1 { --h1-scale: 0.75; letter-spacing: -0.02em; }
+    .badge { max-width: 100%; text-align: left; }
+    .cta { flex-direction: column; align-items: stretch; }
+    .btn { width: 100%; justify-content: center; min-height: 48px; }
+    .stats { margin-top: 56px; gap: 24px; }
+    .card { padding: 28px 24px 26px; }
+    .card .meta { gap: 12px; }
+    .footer-bottom { flex-direction: column; text-align: center; }
+    /* 頁尾社群連結觸控友善：最小 44px 點擊區域 */
+    .socials { gap: 8px; flex-wrap: wrap; justify-content: center; }
+    .socials a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; }
   }
 </style>
 </head>
 <body>
-  <main class="card">
-    <div class="avatar">A</div>
-    <h1>Angela</h1>
-    <p class="greeting">嗨！很高興認識你 👋</p>
 
-    <h2>我的興趣</h2>
-    <ul class="hobbies">
-      <li>✈️ 旅遊</li>
-      <li>🤝 認識新朋友</li>
-    </ul>
+  <header class="nav">
+    <div class="container">
+      <a href="#" class="logo" aria-label="Angela 首頁">
+        <span class="logo-mark">A</span>
+        <span>Angela Studio</span>
+      </a>
+      <nav class="nav-links" aria-label="主選單">
+        <a href="#work">作品</a>
+        <a href="#contact">聯繫</a>
+      </nav>
+    </div>
+  </header>
 
-    <p class="quote">「世界很大，每一段旅程和每一個新朋友，都讓我看見不一樣的風景。」</p>
+  <main>
+    <!-- 英雄區塊 -->
+    <section class="hero">
+      <div class="container">
+        <span class="badge fade d1"><span class="dot"></span>2027 年第一季檔期開放預約中</span>
+        <h1 class="fade d2">用設計，讓你的品牌<br><span class="gradient-text">被看見、被記住</span></h1>
+        <p class="lead fade d3">我是 Angela，一名專注於品牌識別、包裝與編排設計的平面設計師。從旅途與人群中汲取靈感，把每個品牌的故事，轉化為清晰且有溫度的視覺語言。</p>
+        <div class="cta fade d4">
+          <a href="#contact" class="btn btn-primary">
+            與我聯繫
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a href="#work" class="btn btn-ghost">觀看作品</a>
+        </div>
+        <div class="stats fade d5">
+          <div class="stat"><strong>6+</strong><span>年設計經驗</span></div>
+          <div class="stat"><strong>120+</strong><span>完成專案</span></div>
+          <div class="stat"><strong>40+</strong><span>合作品牌</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 精選作品 -->
+    <section class="work" id="work">
+      <div class="container">
+        <div class="section-head fade d5">
+          <div>
+            <span class="eyebrow">Selected Work</span>
+            <h2>精選作品</h2>
+          </div>
+          <p>每一件作品都從理解開始——理解品牌、理解受眾，再找出最恰當的視覺表達。</p>
+        </div>
+
+        <div class="grid">
+          <article class="card fade d5">
+            <div class="icon c1" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18"/><circle cx="12" cy="12" r="3"/></svg>
+            </div>
+            <span class="tag">品牌識別 · Branding</span>
+            <h3>Lumière 咖啡品牌重塑</h3>
+            <p>以「晨光灑進街角」為核心意象，將暖橘漸層與圓潤字體結合，打造出溫暖、親切又不失質感的識別系統，讓小店在連鎖品牌林立的街區中脫穎而出。</p>
+            <div class="meta"><span>Logo · VI 系統 · 店面應用</span><span class="arrow">→</span></div>
+          </article>
+
+          <article class="card fade d6">
+            <div class="icon c2" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5V8Z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg>
+            </div>
+            <span class="tag">包裝設計 · Packaging</span>
+            <h3>山嵐茶 · 節氣禮盒</h3>
+            <p>以二十四節氣為敘事主軸，運用留白與手繪山形線條呈現台灣高山茶的層次。開盒的每一步都經過設計，讓送禮成為一場安靜而細膩的儀式。</p>
+            <div class="meta"><span>結構設計 · 插畫 · 印刷監製</span><span class="arrow">→</span></div>
+          </article>
+
+          <article class="card fade d7">
+            <div class="icon c3" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4V4Z"/><path d="M20 4h-3a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h4V4Z"/></svg>
+            </div>
+            <span class="tag">編排設計 · Editorial</span>
+            <h3>《遠方來信》旅行誌</h3>
+            <p>一本關於旅途與相遇的獨立刊物。以網格系統建立穩定節奏，再用大膽的跨頁攝影打破框架，讓讀者在翻閱之間，彷彿也走過了那些城市與人。</p>
+            <div class="meta"><span>版面系統 · 字體排印 · 封面</span><span class="arrow">→</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <!-- 頁尾 -->
+  <footer id="contact">
+    <div class="container">
+      <div class="footer-cta">
+        <h2>有個想法正在醞釀嗎？</h2>
+        <p>無論是全新品牌或既有視覺的升級，都歡迎聊聊你的專案。</p>
+        <a href="mailto:hello@example.com" class="btn btn-primary">
+          寄信給我
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Angela Studio. All rights reserved.</span>
+        <div class="socials">
+          <a href="#" aria-label="Instagram">Instagram</a>
+          <a href="#" aria-label="Behance">Behance</a>
+          <a href="#" aria-label="LinkedIn">LinkedIn</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
 </body>
 </html>
